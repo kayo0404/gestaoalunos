@@ -1,29 +1,35 @@
 <!DOCTYPE html>
-<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <title>Novo Curso</title>
+    <title>Cadastro de Curso</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
+
 <body>
 
-<h1>Cadastrar Curso</h1>
+<div th:replace="fragments/header :: body"></div>
 
-<form th:action="@{/cursos}" method="post">
+<h2>Cadastrar Curso</h2>
 
-    <label>Nome:</label><br>
-    <input type="text" name="nome" required><br><br>
+<!-- IMPORTANTE: adicione o th:object -->
+<form th:action="@{/cursos}" th:object="${curso}" method="post">
 
-    <label>Carga Horária:</label><br>
-    <input type="number" name="cargaHoraria" required><br><br>
+    <label>Nome:</label>
+    <input type="text" th:field="*{nome}" required>
 
-    <label>Descrição:</label><br>
-    <textarea name="descricao" required></textarea><br><br>
+    <label>Carga Horária:</label>
+    <input type="number" th:field="*{cargaHoraria}" required>
+
+    <label>Descrição:</label>
+    <textarea th:field="*{descricao}" required></textarea>
 
     <button type="submit">Salvar</button>
 </form>
 
 <br>
-<a href="/cursos">Voltar para lista</a>
+<a th:href="@{/cursos}">
+    <button type="button">Voltar para lista</button>
+</a>
 
 </body>
 </html>

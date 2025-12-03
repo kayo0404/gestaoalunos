@@ -1,29 +1,30 @@
 <!DOCTYPE html>
-<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
     <title>Lista de Cursos</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
+
 <body>
 
-<h1>Lista de Cursos</h1>
+<div th:replace="fragments/header :: body"></div>
 
-<a href="/cursos/novo">Novo Curso</a>
+<h2>Lista de Cursos</h2>
 
-<table border="1" cellpadding="8" cellspacing="0">
-    <tr>
-        <th>ID</th>
-        <th>Nome</th>
-        <th>Carga Horária</th>
-        <th>Descrição</th>
-    </tr>
+<table>
+    <thead>
+        <tr>
+            <th>Nome do Curso</th>
+            <th>Carga Horária</th>
+        </tr>
+    </thead>
 
-    <tr th:each="curso : ${cursos}">
-        <td th:text="${curso.id}"></td>
-        <td th:text="${curso.nome}"></td>
-        <td th:text="${curso.cargaHoraria}"></td>
-        <td th:text="${curso.descricao}"></td>
-    </tr>
+    <tbody>
+        <tr th:each="c : ${cursos}">
+            <td th:text="${c.nome}"></td>
+            <td th:text="${c.cargaHoraria}"></td>
+        </tr>
+    </tbody>
 </table>
 
 </body>

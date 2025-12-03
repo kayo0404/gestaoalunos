@@ -1,31 +1,32 @@
 <!DOCTYPE html>
-<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
     <title>Lista de Alunos</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
+
 <body>
 
-<h1>Lista de Alunos</h1>
+<div th:replace="fragments/header :: body"></div>
 
-<a href="/alunos/novo">Novo Aluno</a>
+<h2>Lista de Alunos</h2>
 
-<table border="1" cellpadding="8" cellspacing="0">
-    <tr>
-        <th>ID</th>
-        <th>Nome</th>
-        <th>Email</th>
-        <th>Matrícula</th>
-        <th>Curso</th>
-    </tr>
+<table>
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Email</th>
+            <th>Curso</th>
+        </tr>
+    </thead>
 
-    <tr th:each="aluno : ${alunos}">
-        <td th:text="${aluno.id}"></td>
-        <td th:text="${aluno.nome}"></td>
-        <td th:text="${aluno.email}"></td>
-        <td th:text="${aluno.matricula}"></td>
-        <td th:text="${aluno.curso.nome}"></td>
-    </tr>
+    <tbody>
+        <tr th:each="a : ${alunos}">
+            <td th:text="${a.nome}"></td>
+            <td th:text="${a.email}"></td>
+            <td th:text="${a.curso.nome}"></td>
+        </tr>
+    </tbody>
 </table>
 
 </body>
